@@ -1,0 +1,547 @@
+﻿{% assign cfg = app.metafields.announcement_bar.settings.value %}
+{% assign mode = cfg.mode | default: 'announcement' %}
+
+{% if cfg.active == true and mode == 'countdown' and cfg.countdown != blank %}
+  {% assign cd = cfg.countdown %}
+  {% assign msg = cfg.message %}
+  {% assign cta_text = cfg.ctaText %}
+  {% assign link_type = cfg.linkType | default: 'custom' %}
+  {% assign link_url = cfg.linkUrl %}
+  {% assign new_tab = cfg.openInNewTab %}
+  {% assign dismissible = cfg.dismissible %}
+  {% assign is_sticky = cfg.sticky %}
+  {% assign bg_color = cfg.bgColor | default: '#111827' %}
+  {% assign text_color = cfg.textColor | default: '#ffffff' %}
+  {% assign btn_bg = cfg.btnBgColor | default: '#ffffff' %}
+  {% assign btn_text = cfg.btnTextColor | default: '#111827' %}
+  {% assign font_size = cfg.fontSize | default: '14' %}
+
+  {% assign timer_style = cd.timerStyle | default: 'boxes' %}
+  {% if timer_style != 'inline' and timer_style != 'pill' %}
+    {% assign timer_style = 'boxes' %}
+  {% endif %}
+  {% assign recurrence = cd.recurrence | default: 'none' %}
+  {% if recurrence != 'yearly' and recurrence != 'black_friday' and recurrence != 'cyber_monday' %}
+    {% assign recurrence = 'none' %}
+  {% endif %}
+  {% assign tz_offset = cd.tzOffsetMinutes | default: 0 %}
+  {% assign timer_bg = cd.timerBgColor | default: '#ffffff' %}
+  {% assign timer_text = cd.timerTextColor | default: '#111827' %}
+
+  <div
+    id="ab-top-bar"
+    role="region"
+    aria-label="Store countdown"
+    data-mode="countdown"
+    data-msg-key="{{ msg | url_encode }}-{{ cd.endsAt | url_encode }}"
+    data-dismissible="{{ dismissible }}"
+    data-end="{{ cd.endsAt | escape }}"
+    data-recurrence="{{ recurrence }}"
+    data-tz-offset="{{ tz_offset }}"
+    data-hide-expired="{% if cd.hideWhenExpired == false %}false{% else %}true{% endif %}"
+    data-expired-text="{{ cd.expiredText | escape }}"
+    data-show-days="{% if cd.showDays == false %}false{% else %}true{% endif %}"
+    style="
+      display: none;
+      width: 100%;
+      background-color: {{ bg_color }};
+      color: {{ text_color }};
+      font-size: {{ font_size }}px;
+      line-height: 1.4;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      box-sizing: border-box;
+      z-index: 9999;
+      {% if is_sticky == true %}
+        position: sticky;
+        top: 0;
+      {% else %}
+        position: relative;
+      {% endif %}
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    "
+  >
+    <style>
+      #ab-top-bar .ab-cd-msg {
+        font-weight: 600;
+        letter-spacing: 0.2px;
+      }
+      #ab-top-bar .ab-timer {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        line-height: 1.1;
+        font-variant-numeric: tabular-nums;
+      }
+      #ab-top-bar .ab-timer .ab-unit {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #ab-top-bar .ab-timer .ab-sep {
+        opacity: 0.5;
+        font-weight: 700;
+      }
+      #ab-top-bar .ab-timer--boxes .ab-unit {
+        flex-direction: column;
+        min-width: 44px;
+        padding: 4px 6px;
+        border-radius: 8px;
+        background-color: var(--ab-timer-bg);
+        color: var(--ab-timer-text);
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+      }
+      #ab-top-bar .ab-timer--boxes .ab-num {
+        font-size: 1.2em;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+      }
+      #ab-top-bar .ab-timer--boxes .ab-lbl {
+        font-size: 0.7em;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        opacity: 0.75;
+        margin-top: 2px;
+      }
+      #ab-top-bar .ab-timer--boxes.ab-no-labels .ab-lbl {
+        display: none;
+      }
+      #ab-top-bar .ab-timer--inline {
+        font-weight: 800;
+        letter-spacing: 0.04em;
+      }
+      #ab-top-bar .ab-timer--inline .ab-lbl {
+        display: none;
+      }
+      #ab-top-bar .ab-timer--pill {
+        background-color: var(--ab-timer-bg);
+        color: var(--ab-timer-text);
+        padding: 5px 14px;
+        border-radius: 999px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+      }
+      #ab-top-bar .ab-timer--pill .ab-lbl {
+        display: none;
+      }
+      #ab-top-bar .ab-timer--expired {
+        font-weight: 600;
+        opacity: 0.9;
+      }
+      #ab-top-bar[data-show-days="false"] [data-unit="d"],
+      #ab-top-bar[data-show-days="false"] [data-sep="d"] {
+        display: none !important;
+      }
+      @media (max-width: 480px) {
+        #ab-top-bar .ab-timer--boxes .ab-unit {
+          min-width: 36px;
+          padding: 3px 4px;
+        }
+        #ab-top-bar .ab-timer--boxes .ab-lbl {
+          font-size: 0.6em;
+        }
+      }
+    </style>
+
+    <div
+      style="
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 10px 40px 10px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px 14px;
+        text-align: center;
+        position: relative;
+      "
+    >
+      {% if msg != blank %}
+        <span class="ab-cd-msg">{{ msg | escape }}</span>
+      {% endif %}
+
+      <span
+        class="ab-timer ab-timer--{{ timer_style }}{% if cd.showLabels == false %} ab-no-labels{% endif %}"
+        data-ab-timer
+        style="--ab-timer-bg: {{ timer_bg }}; --ab-timer-text: {{ timer_text }};"
+      >
+        <span class="ab-unit" data-unit="d">
+          <span class="ab-num" data-ab-num="d">00</span>
+          <span class="ab-lbl">Days</span>
+        </span>
+        <span class="ab-sep" data-sep="d">:</span>
+        <span class="ab-unit" data-unit="h">
+          <span class="ab-num" data-ab-num="h">00</span>
+          <span class="ab-lbl">Hours</span>
+        </span>
+        <span class="ab-sep" data-sep="h">:</span>
+        <span class="ab-unit" data-unit="m">
+          <span class="ab-num" data-ab-num="m">00</span>
+          <span class="ab-lbl">Mins</span>
+        </span>
+        <span class="ab-sep" data-sep="m">:</span>
+        <span class="ab-unit" data-unit="s">
+          <span class="ab-num" data-ab-num="s">00</span>
+          <span class="ab-lbl">Secs</span>
+        </span>
+      </span>
+
+      {% if link_type != 'none' and link_url != blank and cta_text != blank %}
+        <a
+          href="{{ link_url | escape }}"
+          {% if new_tab == true %}target="_blank" rel="noopener noreferrer"{% endif %}
+          style="
+            display: inline-block;
+            background-color: {{ btn_bg }};
+            color: {{ btn_text }};
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 999px;
+            text-decoration: none;
+            white-space: nowrap;
+            line-height: 1.3;
+            transition: opacity 0.15s ease;
+          "
+          onmouseover="this.style.opacity='0.88'"
+          onmouseout="this.style.opacity='1'"
+        >
+          {{ cta_text | escape }}
+        </a>
+      {% endif %}
+
+      {% if dismissible == true %}
+        <button
+          type="button"
+          id="ab-close-btn"
+          aria-label="Close countdown"
+          style="
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            color: {{ text_color }};
+            opacity: 0.75;
+            font-size: 18px;
+            line-height: 1;
+            cursor: pointer;
+            padding: 4px 8px;
+          "
+        >
+          &times;
+        </button>
+      {% endif %}
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      function pad(n) {
+        return n < 10 ? '0' + n : '' + n;
+      }
+
+      function initCountdownBar() {
+        var bar = document.getElementById('ab-top-bar');
+        if (!bar || bar.dataset.initialized) return;
+        bar.dataset.initialized = 'true';
+
+        var storageKey = 'ab_dismissed_' + (bar.dataset.msgKey || 'default');
+        var isDismissible = bar.dataset.dismissible === 'true';
+
+        if (isDismissible) {
+          try {
+            if (window.sessionStorage.getItem(storageKey) === '1') {
+              return;
+            }
+          } catch (e) {}
+        }
+
+        var endMs = Date.parse(bar.dataset.end || '');
+        var recurrence = bar.dataset.recurrence || 'none';
+        var tzOffset = parseInt(bar.dataset.tzOffset || '0', 10) || 0;
+        var hideWhenExpired = bar.dataset.hideExpired !== 'false';
+        var expiredText = bar.dataset.expiredText || '';
+        var showDays = bar.dataset.showDays !== 'false';
+        var timerEl = bar.querySelector('[data-ab-timer]');
+        var nums = timerEl ? timerEl.querySelectorAll('[data-ab-num]') : [];
+
+        function computeTarget(now) {
+          if (isNaN(endMs)) return NaN;
+          if (recurrence === 'none') return endMs;
+
+          // Wall-clock time-of-day of the stored end date, in the saved offset.
+          var shifted = new Date(endMs - tzOffset * 60000);
+          var hours = shifted.getUTCHours();
+          var minutes = shifted.getUTCMinutes();
+          var seconds = shifted.getUTCSeconds();
+          var localNow = new Date(now - tzOffset * 60000);
+          var startYear = localNow.getUTCFullYear();
+
+          for (var i = 0; i < 4; i++) {
+            var year = startYear + i;
+            var month;
+            var day;
+
+            if (recurrence === 'black_friday' || recurrence === 'cyber_monday') {
+              var nov1Dow = new Date(Date.UTC(year, 10, 1)).getUTCDay();
+              var firstThursday = 1 + ((4 - nov1Dow + 7) % 7);
+              var blackFriday = firstThursday + 22;
+              day = recurrence === 'black_friday' ? blackFriday : blackFriday + 3;
+              month = 10;
+            } else {
+              month = shifted.getUTCMonth();
+              day = shifted.getUTCDate();
+            }
+
+            var target = Date.UTC(year, month, day, hours, minutes, seconds) + tzOffset * 60000;
+            if (target > now) return target;
+          }
+          return NaN;
+        }
+
+        function setExpired() {
+          if (!timerEl) return;
+          timerEl.classList.remove('ab-timer--boxes', 'ab-timer--inline', 'ab-timer--pill');
+          timerEl.classList.add('ab-timer--expired');
+          timerEl.textContent = expiredText;
+          if (!expiredText) timerEl.style.display = 'none';
+        }
+
+        function tick() {
+          var now = Date.now();
+          var target = computeTarget(now);
+          var remaining = target - now;
+          if (isNaN(target) || remaining <= 0) return false;
+
+          var total = Math.floor(remaining / 1000);
+          var d = Math.floor(total / 86400);
+          var h = Math.floor(total / 3600) % 24;
+          var m = Math.floor(total / 60) % 60;
+          var s = total % 60;
+          if (!showDays) h = Math.floor(total / 3600);
+
+          for (var i = 0; i < nums.length; i++) {
+            var unit = nums[i].getAttribute('data-ab-num');
+            var value = unit === 'd' ? d : unit === 'h' ? h : unit === 'm' ? m : s;
+            nums[i].textContent = pad(value);
+          }
+          return true;
+        }
+
+        if (document.body && bar.parentNode !== document.body) {
+          document.body.insertBefore(bar, document.body.firstChild);
+        }
+
+        if (tick()) {
+          bar.style.display = 'block';
+          var timerId = setInterval(function () {
+            if (!tick()) {
+              clearInterval(timerId);
+              if (hideWhenExpired) {
+                bar.style.display = 'none';
+              } else {
+                setExpired();
+              }
+            }
+          }, 1000);
+        } else if (!hideWhenExpired) {
+          setExpired();
+          bar.style.display = 'block';
+        }
+
+        var closeBtn = document.getElementById('ab-close-btn');
+        if (closeBtn) {
+          closeBtn.addEventListener('click', function () {
+            bar.style.display = 'none';
+            try {
+              window.sessionStorage.setItem(storageKey, '1');
+            } catch (e) {}
+          });
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initCountdownBar);
+      } else {
+        initCountdownBar();
+      }
+    })();
+  </script>
+
+{% elsif cfg.active == true and cfg.message != blank %}
+  {% assign msg = cfg.message %}
+  {% assign cta_text = cfg.ctaText %}
+  {% assign link_type = cfg.linkType | default: 'custom' %}
+  {% assign link_url = cfg.linkUrl %}
+  {% assign new_tab = cfg.openInNewTab %}
+  {% assign dismissible = cfg.dismissible %}
+  {% assign is_sticky = cfg.sticky %}
+  {% assign bg_color = cfg.bgColor | default: '#111827' %}
+  {% assign text_color = cfg.textColor | default: '#ffffff' %}
+  {% assign btn_bg = cfg.btnBgColor | default: '#ffffff' %}
+  {% assign btn_text = cfg.btnTextColor | default: '#111827' %}
+  {% assign font_size = cfg.fontSize | default: '14' %}
+
+  <div
+    id="ab-top-bar"
+    role="region"
+    aria-label="Store Announcement"
+    data-msg-key="{{ msg | url_encode }}"
+    data-dismissible="{{ dismissible }}"
+    style="
+      display: none;
+      width: 100%;
+      background-color: {{ bg_color }};
+      color: {{ text_color }};
+      font-size: {{ font_size }}px;
+      line-height: 1.4;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      box-sizing: border-box;
+      z-index: 9999;
+      {% if is_sticky == true %}
+        position: sticky;
+        top: 0;
+      {% else %}
+        position: relative;
+      {% endif %}
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    "
+  >
+    <div
+      style="
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 10px 40px 10px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        text-align: center;
+        position: relative;
+      "
+    >
+      {% if link_type != 'none' and link_url != blank and cta_text == blank %}
+        <a
+          href="{{ link_url | escape }}"
+          {% if new_tab == true %}target="_blank" rel="noopener noreferrer"{% endif %}
+          style="
+            color: {{ text_color }};
+            text-decoration: none;
+            font-weight: 500;
+            letter-spacing: 0.2px;
+          "
+        >
+          {{ msg | escape }} &rarr;
+        </a>
+      {% else %}
+        <span style="font-weight: 500; letter-spacing: 0.2px;">
+          {{ msg | escape }}
+        </span>
+
+        {% if link_type != 'none' and cta_text != blank and link_url != blank %}
+          <a
+            href="{{ link_url | escape }}"
+            {% if new_tab == true %}target="_blank" rel="noopener noreferrer"{% endif %}
+            style="
+              display: inline-block;
+              background-color: {{ btn_bg }};
+              color: {{ btn_text }};
+              font-size: 12px;
+              font-weight: 700;
+              padding: 4px 12px;
+              border-radius: 999px;
+              text-decoration: none;
+              white-space: nowrap;
+              line-height: 1.3;
+              transition: opacity 0.15s ease;
+            "
+            onmouseover="this.style.opacity='0.88'"
+            onmouseout="this.style.opacity='1'"
+          >
+            {{ cta_text | escape }}
+          </a>
+        {% endif %}
+      {% endif %}
+
+      {% if dismissible == true %}
+        <button
+          type="button"
+          id="ab-close-btn"
+          aria-label="Close announcement"
+          style="
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            color: {{ text_color }};
+            opacity: 0.75;
+            font-size: 18px;
+            line-height: 1;
+            cursor: pointer;
+            padding: 4px 8px;
+          "
+        >
+          &times;
+        </button>
+      {% endif %}
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      function initAnnouncementBar() {
+        var bar = document.getElementById('ab-top-bar');
+        if (!bar || bar.dataset.initialized) return;
+        bar.dataset.initialized = 'true';
+
+        var storageKey = 'ab_dismissed_' + (bar.dataset.msgKey || 'default');
+        var isDismissible = bar.dataset.dismissible === 'true';
+
+        if (isDismissible) {
+          try {
+            if (window.sessionStorage.getItem(storageKey) === '1') {
+              return;
+            }
+          } catch (e) {}
+        }
+
+        if (document.body && bar.parentNode !== document.body) {
+          document.body.insertBefore(bar, document.body.firstChild);
+        }
+
+        bar.style.display = 'block';
+
+        var closeBtn = document.getElementById('ab-close-btn');
+        if (closeBtn) {
+          closeBtn.addEventListener('click', function() {
+            bar.style.display = 'none';
+            try {
+              window.sessionStorage.setItem(storageKey, '1');
+            } catch (e) {}
+          });
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initAnnouncementBar);
+      } else {
+        initAnnouncementBar();
+      }
+    })();
+  </script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "target": "body",
+  "settings": []
+}
+{% endschema %}
