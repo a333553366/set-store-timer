@@ -1,22 +1,29 @@
 # Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
-client_id = "a82742fba27da8acc1bd4eaa760c2a1f"
+
+client_id = "1bc4dd214a435b01e836f4a97455f50d"
 application_url = "https://set-store-timer.shop"
 embedded = true
 name = "Set Store Timer"
+
 [webhooks]
 api_version = "2027-01"
-[[webhooks.subscriptions]]
-compliance_topics = [ "customers/data_request", "customers/redact", "shop/redact" ]
-uri = "/webhooks/compliance"
+
+  [[webhooks.subscriptions]]
+  compliance_topics = [ "customers/data_request", "customers/redact", "shop/redact" ]
+  uri = "/webhooks/compliance"
+
 [access_scopes]
 # Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
 scopes = "read_products"
+
 [auth]
 redirect_urls = [
-"https://set-store-timer.shop/auth/callback",
-"https://set-store-timer.shop/auth/shopify/callback",
-"https://set-store-timer.shop/api/auth"
+  "https://set-store-timer.shop/auth/callback",
+  "https://set-store-timer.shop/auth/shopify/callback",
+  "https://set-store-timer.shop/api/auth"
 ]
+
 [build]
 include_config_on_deploy = true
 automatically_update_urls_on_dev = false
+
