@@ -13,7 +13,7 @@ const shopify = shopifyApp({
   apiSecretKey: process.env.SHOPIFY_API_SECRET || "",
   apiVersion: ApiVersion.October24,
   scopes: process.env.SCOPES ? process.env.SCOPES.split(",") : defaultScopes,
-  appUrl: process.env.SHOPIFY_APP_URL || "https://product-page-countdown-timer.onrender.com",
+  appUrl: process.env.SHOPIFY_APP_URL || "https://set-store-timer.shop",
   authPathPrefix: "/auth",
   sessionStorage: new PrismaSessionStorage(prisma),
   distribution: AppDistribution.AppStore,
