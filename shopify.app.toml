@@ -2,7 +2,7 @@
 client_id = "a82742fba27da8acc1bd4eaa760c2a1f"
 application_url = "https://set-store-timer.shop"
 embedded = true
-name = "quick-checkout-bar"
+name = "Set Store Timer"
 [webhooks]
 api_version = "2027-01"
 [[webhooks.subscriptions]]
