@@ -6,6 +6,7 @@ embedded = true
 
 [build]
 automatically_update_urls_on_dev = false
+include_config_on_deploy = true
 
 [webhooks]
 api_version = "2027-01"
@@ -16,9 +17,6 @@ api_version = "2027-01"
 
 [access_scopes]
 scopes = "read_products"
-
-[network_access]
-allowed_sources = []
 
 [auth]
 redirect_urls = [
