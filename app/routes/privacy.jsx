@@ -1,93 +1,24 @@
 export default function PrivacyPolicy() {
   return (
-    <main
-      style={{
-        maxWidth: "800px",
-        margin: "40px auto",
-        padding: "0 20px",
-        fontFamily:
-          '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-        lineHeight: 1.6,
-        color: "#1f2937",
-      }}
-    >
-      <h1 style={{ fontSize: "28px", marginBottom: "8px" }}>
-        Privacy Policy for Velo Announcement Bar
-      </h1>
-      <p style={{ color: "#6b7280", marginBottom: "24px" }}>
-        Effective Date: December 2026
+    <div style={{ maxWidth: "800px", margin: "40px auto", padding: "0 20px", fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", lineHeight: 1.6, color: "#1f2937" }}>
+      <h1>Privacy Policy for Set Store Timer</h1>
+      <p><strong>Last Updated:</strong> December 2026</p>
+      <h2>1. Information We Collect</h2>
+      <p>
+        When you install <strong>Set Store Timer</strong> (available at <a href="https://set-store-timer.shop">https://set-store-timer.shop</a>),
+        we access store settings and basic catalog data via the Shopify API solely to provide app functionality on your storefront.
       </p>
-
-      <section style={{ marginBottom: "20px" }}>
-        <h2 style={{ fontSize: "18px" }}>1. Overview</h2>
-        <p>
-          Velo Announcement Bar (&quot;the App&quot;) provides customizable
-          announcement bars for Shopify stores. This Privacy Policy describes
-          how information is collected, used, and protected when you install or
-          use the App.
-        </p>
-      </section>
-
-      <section style={{ marginBottom: "20px" }}>
-        <h2 style={{ fontSize: "18px" }}>2. Information We Collect</h2>
-        <p>
-          When you install the App, we access only the minimum Shopify store
-          data required to operate the service:
-        </p>
-        <ul>
-          <li>
-            <strong>Store Information:</strong> Your Shopify shop domain,
-            store email, and theme/metafield configurations needed to display
-            your announcement bar.
-          </li>
-          <li>
-            <strong>Product &amp; Collection Metadata:</strong> Read-only
-            access to product and collection details (<code>read_products</code>)
-            so you can link announcement bar buttons to store pages.
-          </li>
-          <li>
-            <strong>Storefront Visitors:</strong> The App does not collect,
-            store, or track personal information or cookies from your
-            storefront customers.
-          </li>
-        </ul>
-      </section>
-
-      <section style={{ marginBottom: "20px" }}>
-        <h2 style={{ fontSize: "18px" }}>3. How We Use Information</h2>
-        <p>
-          Collected data is used strictly to render your announcement bar on
-          your storefront, save your customization settings, and provide
-          technical support. We never sell, rent, or share merchant data with
-          third parties for advertising.
-        </p>
-      </section>
-
-      <section style={{ marginBottom: "20px" }}>
-        <h2 style={{ fontSize: "18px" }}>
-          4. Data Retention &amp; GDPR Compliance
-        </h2>
-        <p>
-          We retain your app configuration only while the App remains
-          installed on your store. Upon uninstallation, or upon receiving
-          mandatory Shopify compliance webhooks (<code>shop/redact</code>,{" "}
-          <code>customers/redact</code>, and{" "}
-          <code>customers/data_request</code>), all associated store records
-          are permanently deleted within 48 hours.
-        </p>
-      </section>
-
-      <section>
-        <h2 style={{ fontSize: "18px" }}>5. Contact Us</h2>
-        <p>
-          If you have questions about this Privacy Policy or your data,
-          contact us at{" "}
-          <a href="mailto:RomyGilbert6090@outlook.com">
-            support@announcementbar.online
-          </a>
-          .
-        </p>
-      </section>
-    </main>
+      <h2>2. How We Use Information</h2>
+      <p>
+        We use store settings and metafields exclusively to render the storefront widget and support your store.
+        We never sell, rent, or share merchant or customer data with third parties.
+      </p>
+      <h2>3. Data Retention &amp; Deletion</h2>
+      <p>
+        Upon uninstalling the app, all store session records are deleted in accordance with Shopify GDPR compliance webhooks.
+      </p>
+      <h2>4. Contact Us</h2>
+      <p>For questions about this Privacy Policy, contact us at <strong>support@set-store-timer.shop</strong>.</p>
+    </div>
   );
 }
