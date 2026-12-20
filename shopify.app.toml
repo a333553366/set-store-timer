@@ -18,10 +18,6 @@ api_version = "2027-01"
 [access_scopes]
 scopes = "read_products"
 
-[network_access]
-allowed_sources = []
-
-
 [auth]
 redirect_urls = [
   "https://set-store-timer.shop/auth/callback",
